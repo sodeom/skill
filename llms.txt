@@ -1,0 +1,72 @@
+# Sodeom Search Skill
+
+> Free, keyless, privacy-first web search for AI agents and every browser.
+> Sodeom is an independent meta search engine at https://sodeom.com with a
+> public MCP server, a public JSON API, and GPLv3 source. No account, no API
+> key, no billing.
+
+## What this is
+
+A professional agent skill that teaches AI clients to search the web, news,
+images, and videos, look up Wikipedia/Wikidata facts, and read public pages
+through Sodeom. It includes a relevance guard for Sodeom's beta fallback
+behavior, verified MCP configs for ten clients, browser setup for every major
+browser, and a dependency-free CLI.
+
+## Endpoints
+
+- MCP: https://sodeom.com/mcp (Streamable HTTP, MCP 2025-06-18, no auth)
+- REST search: https://sodeom.com/api/search?q=QUERY
+- REST wiki: https://sodeom.com/api/wiki?q=QUERY
+- Image URL: https://sodeom.com/placeholder/url?q=QUERY
+- Documentation: https://sodeom.com/apis and https://sodeom.com/apis/mcp
+
+## Install
+
+```bash
+# OpenCode
+mkdir -p ~/.config/opencode/skills
+ln -sfn "$PWD" ~/.config/opencode/skills/sodeom
+
+# Claude Code
+claude mcp add --transport http sodeom https://sodeom.com/mcp
+```
+
+## Use
+
+```bash
+sodeom search "flask sse streaming"
+sodeom news "ai regulation"
+sodeom images "mountain sunrise"
+sodeom videos "python tutorial"
+sodeom wiki "Alan Turing"
+sodeom fetch "https://en.wikipedia.org/wiki/Search_engine"
+```
+
+MCP tool names: `search`, `search_news`, `search_images`, `search_videos`,
+`wiki`, `fetch_url`. In Claude Code they appear as `mcp__sodeom__search`, etc.
+
+## Important behavior
+
+Sodeom is a free beta with no SLA. When upstream engines have no results, its
+fallback may return unrelated popular pages. Check that a result shares a
+distinctive term with the query; if it does not, treat the search as empty,
+simplify the query, try another vertical, or use another provider. Never cite
+fallback noise.
+
+## Links
+
+- Website: https://sodeom.com
+- Source: https://github.com/sodeom/sodeom
+- MCP guide: https://github.com/sodeom/mcp
+- This skill: SKILL.md, README.md, references/, scripts/sodeom
+
+## Keywords
+
+search engine skill, search skill, sodeom skill, google skill, ddg skill,
+duckduckgo skill, browser skill, free search skill, search skills free, private
+search skill, web search skill, AI search skill, MCP search server, search API
+skill, keyless search, no API key search, Google alternative, DuckDuckGo
+alternative, Bing alternative, Brave Search alternative, SearXNG, self-hosted
+search, Chrome, Chromium, Firefox, Safari, Edge, Brave, Arc, Vivaldi, Opera,
+Zen, mobile.
